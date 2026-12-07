@@ -1,27 +1,37 @@
-# see https://juliadocs.github.io/Documenter.jl/dev/man/hosting/#GitHub-Actions
-# add this file to the repository once you set up authentication as described in the Documenter manual
+# see https://documenter.juliadocs.org/stable/man/hosting/#GitHub-Actions
 
 name: Documentation
 
 on:
   push:
     branches:
-      - master
+      - main
     tags: '*'
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  actions: write        # julia-actions/cache deletes old caches
+  contents: write       # deploydocs pushes to the gh-pages branch
+  pull-requests: read
+  statuses: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: julia-actions/setup-julia@latest
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
         with:
-          version: '1.6'
+          version: '1'
+      - uses: julia-actions/cache@v3
       - name: Install dependencies
         run: julia --project=docs/ -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
       - name: Build and deploy
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # If authenticating with GitHub Actions token
-          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }} # If authenticating with SSH deploy key
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: julia --project=docs/ docs/make.jl

@@ -1,4 +1,4 @@
-# see documentation at https://juliadocs.github.io/Documenter.jl/stable/
+# see documentation at https://documenter.juliadocs.org/stable/
 
 using Documenter, StanIO
 
@@ -7,15 +7,12 @@ makedocs(
     format = Documenter.HTML(; prettyurls = get(ENV, "CI", nothing) == "true"),
     authors = "Rob J Goedman",
     sitename = "StanIO.jl",
-    pages = Any["index.md"]
-    # strict = true,
-    # clean = true,
-    # checkdocs = :exports,
+    pages = Any["Home" => "index.md"],
 )
 
-# Some setup is needed for documentation deployment, see “Hosting Documentation” and
-# deploydocs() in the Documenter manual for more information.
+# Deploys to the gh-pages branch with the workflow's GITHUB_TOKEN.
 deploydocs(
-    repo = "github.com/goedman/StanIO.jl.git",
-    push_preview = true
+    repo = "github.com/StanJulia/StanIO.jl.git",
+    devbranch = "main",
+    push_preview = true,
 )
