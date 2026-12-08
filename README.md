@@ -2,8 +2,10 @@
 
 | **Project Status**          | **Documentation** | **Build Status** |
 |:---------------------------:|:-----------------:|:----------------:|
-|![][project-status-img] | [![][docs-dev-img]][docs-dev-url] | ![][CI] |
+|![][project-status-img] | [![][docs-stable-img]][docs-stable-url] [![][docs-dev-img]][docs-dev-url] | ![][CI] |
 
+[docs-stable-img]: https://img.shields.io/badge/docs-stable-blue.svg
+[docs-stable-url]: https://stanjulia.github.io/StanIO.jl/stable
 [docs-dev-img]: https://img.shields.io/badge/docs-dev-blue.svg
 [docs-dev-url]: https://stanjulia.github.io/StanIO.jl/dev
 [issues-url]: https://github.com/stanjulia/StanIO.jl/issues
